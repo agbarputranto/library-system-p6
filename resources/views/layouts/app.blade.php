@@ -6,7 +6,7 @@
 
     <title>Library System</title>
 
-        <style>
+    <style>
         * {
             box-sizing: border-box;
         }
@@ -190,6 +190,7 @@
                 <a href="/books">Books</a>
                 <a href="/categories">Categories</a>
                 <a href="/members">Members</a>
+                <a href="{{ route('borrowings.index') }}">Borrowings</a>
 
                 @can('manage-users')
                     <a href="{{ route('users.index') }}">Manage Users</a>

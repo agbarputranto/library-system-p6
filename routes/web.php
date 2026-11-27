@@ -7,6 +7,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\BorrowingController;
 
 // Route untuk pengguna yang belum login
 Route::middleware('guest')->group(function () {
@@ -32,12 +33,18 @@ Route::middleware('auth')->group(function () {
         ->name('categories.index');
 
     // Member Management
-    Route::get('/members', [MemberController::class, 'index'])
-        ->name('members.index');
+    Route::resource('members', MemberController::class)
+        ->only(['index', 'store', 'edit', 'update', 'destroy']);
 
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
+
+    Route::resource('borrowings', BorrowingController::class)
+    ->only(['index', 'create', 'store']);
+
+    Route::patch('/borrowings/{borrowing}/return', [BorrowingController::class, 'returnBook'])
+        ->name('borrowings.return');
 });
 
 // Route khusus Admin untuk mengelola pengguna
